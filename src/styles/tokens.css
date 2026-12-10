@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+
+  /* Core Day / Night Biome Palette */
+  --bg-base: light-dark(#F9F7F7, #1D356D);
+  --bg-surface: light-dark(#DBE2EF, #52366F);
+  --accent-primary: light-dark(#3F72AF, #C23E73);
+  --accent-secondary: light-dark(#3F72AF, #86396E);
+  --text-primary: light-dark(#112D4E, #F8F9FA);
+  --text-muted: light-dark(#4A5568, #C5CAE9);
+
+  /* Derived Surface & Pixel Border Tokens */
+  --bg-elevated: light-dark(#FFFFFF, #273F7A);
+  --bg-terminal: light-dark(#E6ECF5, #12224A);
+  --border-pixel: light-dark(#112D4E, #86396E);
+  --shadow-pixel: light-dark(#112D4E, #0D1836);
+  --shimmer-tint: light-dark(rgba(63, 114, 175, 0.22), rgba(194, 62, 115, 0.28));
+
+  /* Typography */
+  --font-display: 'Silkscreen', monospace;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --border-pixel: ButtonText;
+    --shadow-pixel: ButtonText;
+  }
+
+  .pixel-panel,
+  .pixel-btn {
+    border-color: ButtonText;
+    forced-color-adjust: auto;
+  }
+}
